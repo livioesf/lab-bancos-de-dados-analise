@@ -1,0 +1,234 @@
+powershell.exe :  Container lab-oracle Running 
+No linha:1 caractere:1
++ powershell.exe -NoProfile -ExecutionPolicy Bypass -File ($pasta + '\e ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container lab-oracle Running :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+--- 00 tablespace, usuario e diretorio ---
+
+PL/SQL procedure successfully completed.
+
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+
+Grant succeeded.
+
+
+Directory created.
+
+
+Grant succeeded.
+
+
+TABLESPACE_NAME 	       STATUS
+------------------------------ ---------
+OLIST_DATA		       ONLINE
+SYSAUX			       ONLINE
+SYSTEM			       ONLINE
+TEMP			       ONLINE
+UNDOTBS1		       ONLINE
+
+
+USERNAME															 DEFAULT_TABLESPACE
+-------------------------------------------------------------------------------------------------------------------------------- ------------------------------
+OLIST																 OLIST_DATA
+
+--- 01 criar tabelas ---
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+--- preparar o arquivo intermediario das avaliacoes ---
+arquivo intermediario de avaliacoes: 99224 linhas
+--- 02 carregar dados (tabelas externas) ---
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+99441 rows created.
+
+
+Commit complete.
+
+
+3095 rows created.
+
+
+Commit complete.
+
+
+1000163 rows created.
+
+
+Commit complete.
+
+
+71 rows created.
+
+
+Commit complete.
+
+
+32951 rows created.
+
+
+Commit complete.
+
+
+99441 rows created.
+
+
+Commit complete.
+
+
+112650 rows created.
+
+
+Commit complete.
+
+
+103886 rows created.
+
+
+Commit complete.
+
+
+99224 rows created.
+
+
+Commit complete.
+
+
+Table dropped.
+
+
+Table dropped.
+
+
+Table dropped.
+
+
+Table dropped.
+
+
+Table dropped.
+
+
+Table dropped.
+
+
+Table dropped.
+
+
+Table dropped.
+
+
+Table dropped.
+
+--- 03 chaves estrangeiras ---
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+--- 04 verificacoes ---
+
+TABELA				 LINHAS
+---------------------------- ----------
+customers			  99441
+sellers 			   3095
+geolocation			1000163
+product_category_translation	     71
+products			  32951
+orders				  99441
+order_items			 112650
+order_payments			 103886
+order_reviews			  99224
+
+9 rows selected.
+
+
+TESTE			LINHAS
+------------------- ----------
+geo_a_til		 38796
+geo_e_agudo		  7430
+cli_a_til		     0
+ven_a_til		     0
+rev_a_til		 10527
+rev_total		 99224
+rev_titulo_nao_nulo	 11568
+rev_msg_nao_nula	 40977
+
+8 rows selected.
+
+
+     TOTAL MSG_NAO_NULA TITULO_NAO_NULO  BYTES_MSG BYTES_TITULO  SOMA_NOTA
+---------- ------------ --------------- ---------- ------------ ----------
+     99224	  40977 	  11568    2865515	 141272     405471
+
+--- fim ---
