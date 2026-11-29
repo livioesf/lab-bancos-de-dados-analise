@@ -1,0 +1,11 @@
+SET NOCOUNT ON;
+IF OBJECT_ID('esp_teste') IS NOT NULL DROP TABLE esp_teste;
+GO
+CREATE TABLE esp_teste (a INT NOT NULL, b VARCHAR(20) NULL, c VARCHAR(5) NULL);
+GO
+BULK INSERT esp_teste FROM '/dados/teste_espaco.tmp' WITH (FIELDTERMINATOR = '<|>', ROWTERMINATOR = '<#>', KEEPNULLS);
+GO
+SELECT a, CONVERT(VARCHAR(60), CONVERT(VARBINARY(20), b), 2) AS b_hex, CASE WHEN b IS NULL THEN 'NULL' ELSE 'nao nulo' END AS b_nulo FROM esp_teste ORDER BY a;
+GO
+DROP TABLE esp_teste;
+GO

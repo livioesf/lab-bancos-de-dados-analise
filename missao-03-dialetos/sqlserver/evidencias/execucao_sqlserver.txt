@@ -1,0 +1,89 @@
+powershell.exe :  Container lab-sqlserver Running 
+No linha:1 caractere:1
++ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\missao-03-d ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container lab-sqlserver Running :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+--- 00 criar banco (collation UTF-8) ---
+--- 01 criar tabelas ---
+--- 02 carregar dados (menos order_reviews) ---
+
+(99441 rows affected)
+
+(3095 rows affected)
+
+(1000163 rows affected)
+
+(71 rows affected)
+
+(32951 rows affected)
+
+(99441 rows affected)
+
+(112650 rows affected)
+
+(103886 rows affected)
+--- 03 chaves estrangeiras ---
+--- preparar e carregar order_reviews ---
+arquivo intermediario de avaliacoes: 99224 linhas
+
+(99224 rows affected)
+linhas_order_reviews
+--------------------
+               99224
+
+(1 rows affected)
+--- 04 corrigir acentos (UTF-8 lido como CP437) ---
+
+(99441 rows affected)
+
+(1 rows affected)
+
+(3095 rows affected)
+
+(1 rows affected)
+
+(1000163 rows affected)
+
+(1 rows affected)
+
+(99224 rows affected)
+
+(1 rows affected)
+--- 15 restaurar quebras de linha das avaliacoes ---
+--- 08 remover retorno de carro da traducao de categorias ---
+traducao_com_cr_antes
+---------------------
+                   70
+traducao_com_cr_depois
+----------------------
+                     0
+--- verificacoes ---
+tabela                       linhas     
+---------------------------- -----------
+customers                          99441
+sellers                             3095
+geolocation                      1000163
+product_category_translation          71
+products                           32951
+orders                             99441
+order_items                       112650
+order_payments                    103886
+order_reviews                      99224
+
+(9 rows affected)
+total       msg_nao_nula titulo_nao_nulo bytes_msg            bytes_titulo         soma_nota           
+----------- ------------ --------------- -------------------- -------------------- --------------------
+      99224        40977           11568              2865515               141272               405471
+teste               linhas     
+------------------- -----------
+geo_a_til                 38796
+geo_e_agudo                7430
+cli_a_til                     0
+ven_a_til                     1
+rev_a_til                 10909
+rev_total                 99224
+rev_titulo_nao_nulo       11568
+rev_msg_nao_nula          40977
+--- fim ---

@@ -1,0 +1,8 @@
+-- Missao 03 (SQL Server 2022): remove o banco olist, se existir
+SET NOCOUNT ON;
+IF DB_ID('olist') IS NOT NULL
+BEGIN
+  ALTER DATABASE olist SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+  DROP DATABASE olist;
+END
+GO
