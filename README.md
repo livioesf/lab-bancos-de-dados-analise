@@ -113,10 +113,12 @@ docker exec -it lab-postgres psql -U lab_admin -d olist
 
 Para reproduzir a Missão 02, execute na ordem os cinco scripts de `missao-02-postgresql/` (`01` a `05`), do mesmo modo que os scripts da Missão 01. Um exemplo de comando está no relatório da missão.
 
+Para reproduzir a Missão 03, siga a seção "Como reproduzir" do relatório da missão (`missao-03-dialetos/relatorio-03-dialetos.md`): o MySQL usa os scripts numerados de `missao-03-dialetos/mysql/`, e o SQL Server e o Oracle têm um script que executa o fluxo completo (`executar_sqlserver.ps1` e `executar_oracle.ps1`). No `.env`, troque as senhas dos bancos novos; o SQL Server exige senha forte.
+
 ## Tecnologias
 
 - SQL
-- PostgreSQL 16
+- PostgreSQL 16, MySQL 8.4, SQL Server 2022 e Oracle AI Database 26ai Free
 - Docker e Docker Compose
 - Git e GitHub
 
@@ -128,7 +130,7 @@ Os bancos de dados são adicionados conforme cada missão é concluída, e as fe
 |---|--------|--------|
 | 01 | PostgreSQL: modelagem, carga dos dados, backup e restore com desastre simulado ([runbook](missao-01-postgresql/runbook-01-backup-restore.md)) | Concluída |
 | 02 | PostgreSQL: consultas analíticas, views, plano de execução e índice ([relatório](missao-02-postgresql/relatorio-02-analise-e-desempenho.md)) | Concluída |
-| 03 | MySQL, SQL Server e Oracle: mesma carga e mesmas consultas, com a tabela de diferenças entre dialetos | Planejada |
+| 03 | MySQL, SQL Server e Oracle: mesma carga e mesmas consultas, com a tabela de diferenças entre dialetos ([relatório](missao-03-dialetos/relatorio-03-dialetos.md)) | Concluída |
 | 04 | Runbooks de suporte em cada banco: acesso, permissões e backup básico | Planejada |
 | 05 | Dashboard conectado ao banco | Planejada |
 
