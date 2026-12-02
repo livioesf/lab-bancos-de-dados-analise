@@ -1,0 +1,120 @@
+--- 01 acesso: cria o usuario analista (somente leitura) ---
++--------------------------------+
+| info                           |
++--------------------------------+
+| === permissoes do analista === |
++--------------------------------+
++---------------------------------------------+
+| Grants for analista@%                       |
++---------------------------------------------+
+| GRANT USAGE ON *.* TO `analista`@`%`        |
+| GRANT SELECT ON `olist`.* TO `analista`@`%` |
++---------------------------------------------+
+--- 02 testes executados como analista ---
++------------------------------------------+
+| teste                                    |
++------------------------------------------+
+| === T1. leitura (esperado: funciona) === |
++------------------------------------------+
++---------+
+| pedidos |
++---------+
+|   99441 |
++---------+
++-----------------------------------------------+
+| teste                                         |
++-----------------------------------------------+
+| === T2. INSERT (esperado: command denied) === |
+powershell.exe : ERROR 1142 (42000) at line 5: INSERT command denied to user 'analista'@'localhost' for table 'sellers'
+No linha:1 caractere:7
++ $my = powershell.exe -NoProfile -ExecutionPolicy Bypass -File ($pasta ...
++       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR 1142 (420...table 'sellers':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
++-----------------------------------------------+
+ERROR 1142 (42000) at line 7: UPDATE command denied to user 'analista'@'localhost' for table 'orders'
++-----------------------------------------------+
+| teste                                         |
++-----------------------------------------------+
+| === T3. UPDATE (esperado: command denied) === |
++-----------------------------------------------+
++-----------------------------------------------+
+| teste                                         |
++-----------------------------------------------+
+| === T4. DELETE (esperado: command denied) === |
++-----------------------------------------------+
+ERROR 1142 (42000) at line 9: DELETE command denied to user 'analista'@'localhost' for table 'order_payments'
++---------------------------------------------------+
+| teste                                             |
++---------------------------------------------------+
+| === T5. DROP TABLE (esperado: command denied) === |
++---------------------------------------------------+
+ERROR 1142 (42000) at line 11: DROP command denied to user 'analista'@'localhost' for table 'orders'
++-----------------------------------------------------+
+| teste                                               |
++-----------------------------------------------------+
+| === T6. CREATE TABLE (esperado: command denied) === |
++-----------------------------------------------------+
+ERROR 1142 (42000) at line 13: CREATE command denied to user 'analista'@'localhost' for table 'teste_analista'
++-----------------------------------------------------------------+
+| teste                                                           |
++-----------------------------------------------------------------+
+| === contagem de pedidos depois dos testes (esperado: 99441) === |
++-----------------------------------------------------------------+
++---------+
+| pedidos |
++---------+
+|   99441 |
++---------+
+--- baseline antes do backup ---
++--------+-----------+-----------+
+| linhas | bytes_msg | soma_nota |
++--------+-----------+-----------+
+|  99224 |   2865515 |    405471 |
++--------+-----------+-----------+
++---------------------+
+| chaves_estrangeiras |
++---------------------+
+|                   6 |
++---------------------+
+--- backup completo (mysqldump) ---
+tempo do backup (s): 3.2
+tamanho do backup (bytes): 137038449
+--- incidente: DROP DATABASE olist ---
+ERROR 1049 (42000) at line 1: Unknown database 'olist'
+--- restauracao a partir do backup guardado no computador ---
+tempo da restauracao (s): 19.95
+--- depois da restauracao ---
++--------+-----------+-----------+
+| linhas | bytes_msg | soma_nota |
++--------+-----------+-----------+
+|  99224 |   2865515 |    405471 |
++--------+-----------+-----------+
++---------------------+
+| chaves_estrangeiras |
++---------------------+
+|                   6 |
++---------------------+
+contagens das nove tabelas identicas antes e depois: True
++------------------------------+---------+
+| tabela                       | linhas  |
++------------------------------+---------+
+| customers                    |   99441 |
+| sellers                      |    3095 |
+| geolocation                  | 1000163 |
+| product_category_translation |      71 |
+| products                     |   32951 |
+| orders                       |   99441 |
+| order_items                  |  112650 |
+| order_payments               |  103886 |
+| order_reviews                |   99224 |
++------------------------------+---------+
+
+--- o analista ainda le o banco restaurado? ---
++-----------------------------+
+| linhas_vistas_pelo_analista |
++-----------------------------+
+|                       99224 |
++-----------------------------+
+--- fim ---

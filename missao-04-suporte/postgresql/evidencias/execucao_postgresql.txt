@@ -1,0 +1,129 @@
+--- 01 acesso: papel analista (somente leitura) ---
+DO
+GRANT
+GRANT
+GRANT
+ALTER DEFAULT PRIVILEGES
+=== papel analista ===
+     List of roles
+ Role name | Attributes 
+-----------+------------
+ analista  | 
+
+=== privilegios da tabela orders ===
+                                  Access privileges
+ Schema |  Name  | Type  |      Access privileges      | Column privileges | Policies 
+--------+--------+-------+-----------------------------+-------------------+----------
+ public | orders | table | lab_admin=arwdDxt/lab_admin+|                   | 
+        |        |       | analista=r/lab_admin        |                   | 
+(1 row)
+
+--- 02 testes executados como analista ---
+=== T1. leitura de tabela (esperado: funciona) ===
+ pedidos 
+---------
+   99441
+(1 row)
+
+=== T2. leitura de view (esperado: funciona) ===
+ estado |  receita   | pct_total | ranking 
+--------+------------+-----------+---------
+ SP     | 5770266.19 |     37.41 |       1
+ RJ     | 2055690.45 |     13.33 |       2
+ MG     | 1819277.61 |     11.80 |       3
+(3 rows)
+
+=== T3. INSERT (esperado: permission denied) ===
+=== T4. UPDATE (esperado: permission denied) ===
+powershell.exe : ERROR:  permission denied for table sellers
+No linha:1 caractere:10
++ $outPg = powershell.exe -NoProfile -ExecutionPolicy Bypass -File ($pg ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR:  permiss...r table sellers:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+=== T5. DELETE (esperado: permission denied) ===
+ERROR:  permission denied for table orders
+=== T6. DROP TABLE (esperado: must be owner) ===
+ERROR:  permission denied for table order_payments
+ERROR:  must be owner of table orders
+ERROR:  permission denied for schema public
+LINE 1: CREATE TABLE teste_analista (id integer);
+                     ^
+=== T7. CREATE TABLE (esperado: permission denied for schema public) ===
+=== contagem de pedidos depois dos testes (esperado: 99441) ===
+ count 
+-------
+ 99441
+(1 row)
+
+--- baseline antes do backup ---
+--- order_reviews: linhas, bytes das mensagens, soma das notas e estrutura ---
+ linhas | bytes_msg | soma_nota 
+--------+-----------+-----------
+  99224 |   2865515 |    405471
+(1 row)
+
+                              Table "public.order_reviews"
+         Column          |            Type             | Collation | Nullable | Default 
+-------------------------+-----------------------------+-----------+----------+---------
+ review_id               | character varying(32)       |           | not null | 
+ order_id                | character varying(32)       |           | not null | 
+ review_score            | smallint                    |           |          | 
+ review_comment_title    | text                        |           |          | 
+ review_comment_message  | text                        |           |          | 
+ review_creation_date    | timestamp without time zone |           |          | 
+ review_answer_timestamp | timestamp without time zone |           |          | 
+Foreign-key constraints:
+    "fk_reviews_orders" FOREIGN KEY (order_id) REFERENCES orders(order_id)
+
+--- backup (pg_dump -Fc) ---
+tempo do backup (s): 4.55
+tamanho do backup (bytes): 43858720
+--- incidente: DROP TABLE order_reviews ---
+DROP TABLE
+ERROR:  relation "order_reviews" does not exist
+LINE 1: SELECT COUNT(*) FROM order_reviews
+                             ^
+--- restauracao da tabela a partir do backup guardado no computador ---
+tempo da restauracao (s): 0.36
+--- chaves estrangeiras logo depois do pg_restore -t (esperado: 5, a de order_reviews nao volta) ---
+ chaves_estrangeiras 
+---------------------
+                   5
+(1 row)
+
+--- 04 recria a chave estrangeira ---
+DO
+ chaves_estrangeiras 
+---------------------
+                   6
+(1 row)
+
+--- depois da restauracao ---
+--- order_reviews: linhas, bytes das mensagens, soma das notas e estrutura ---
+ linhas | bytes_msg | soma_nota 
+--------+-----------+-----------
+  99224 |   2865515 |    405471
+(1 row)
+
+                              Table "public.order_reviews"
+         Column          |            Type             | Collation | Nullable | Default 
+-------------------------+-----------------------------+-----------+----------+---------
+ review_id               | character varying(32)       |           | not null | 
+ order_id                | character varying(32)       |           | not null | 
+ review_score            | smallint                    |           |          | 
+ review_comment_title    | text                        |           |          | 
+ review_comment_message  | text                        |           |          | 
+ review_creation_date    | timestamp without time zone |           |          | 
+ review_answer_timestamp | timestamp without time zone |           |          | 
+Foreign-key constraints:
+    "fk_reviews_orders" FOREIGN KEY (order_id) REFERENCES orders(order_id)
+
+--- o analista le a tabela restaurada? ---
+ linhas_vistas_pelo_analista 
+-----------------------------
+                       99224
+(1 row)
+
+--- fim ---

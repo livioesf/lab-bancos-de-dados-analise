@@ -1,0 +1,6 @@
+DO
+ chaves_estrangeiras 
+---------------------
+                   6
+(1 row)
+
