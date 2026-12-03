@@ -1,0 +1,91 @@
+--- 01 acesso: cria o login e o usuario analista (somente leitura) ---
+Changed database context to 'olist'.
+Changed database context to 'master'.
+Changed database context to 'olist'.
+=== papeis do analista no banco olist ===
+papel                                                                                                                           
+--------------------------------------------------------------------------------------------------------------------------------
+db_datareader                                                                                                                   
+--- 02 testes executados como analista ---
+=== T1. leitura (esperado: funciona) ===
+pedidos    
+-----------
+      99441
+=== T2. INSERT (esperado: permission denied) ===
+Msg 229, Level 14, State 5, Server 199fd0370af1, Line 2
+The INSERT permission was denied on the object 'sellers', database 'olist', schema 'dbo'.
+=== T3. UPDATE (esperado: permission denied) ===
+Msg 229, Level 14, State 5, Server 199fd0370af1, Line 2
+The UPDATE permission was denied on the object 'orders', database 'olist', schema 'dbo'.
+=== T4. DELETE (esperado: permission denied) ===
+Msg 229, Level 14, State 5, Server 199fd0370af1, Line 2
+The DELETE permission was denied on the object 'order_payments', database 'olist', schema 'dbo'.
+=== T5. DROP TABLE (esperado: sem permissao) ===
+Msg 3701, Level 14, State 20, Server 199fd0370af1, Line 2
+Cannot drop the table 'orders', because it does not exist or you do not have permission.
+=== T6. CREATE TABLE (esperado: permission denied) ===
+Msg 262, Level 14, State 1, Server 199fd0370af1, Line 2
+CREATE TABLE permission denied in database 'olist'.
+=== contagem de pedidos depois dos testes (esperado: 99441) ===
+pedidos    
+-----------
+      99441
+--- baseline antes do backup ---
+linhas      bytes_msg            soma_nota           
+----------- -------------------- --------------------
+      99224              2865515               405471
+chaves_estrangeiras
+-------------------
+                  6
+--- backup completo com CHECKSUM e verificacao ---
+Processed 14360 pages for database 'olist', file 'olist' on file 1.
+Processed 2 pages for database 'olist', file 'olist_log' on file 1.
+BACKUP DATABASE successfully processed 14362 pages in 0.313 seconds (358.463 MB/sec).
+The backup set on file 1 is valid.
+tempo do backup e da verificacao (s): 0.78
+tamanho do backup (bytes): 50438144
+--- incidente: DROP DATABASE olist ---
+Changed database context to 'master'.
+estado               
+---------------------
+olist nao existe mais
+
+(1 rows affected)
+--- restauracao a partir do backup guardado no computador ---
+Changed database context to 'master'.
+Processed 14360 pages for database 'olist', file 'olist' on file 1.
+Processed 2 pages for database 'olist', file 'olist_log' on file 1.
+RESTORE DATABASE successfully processed 14362 pages in 1.674 seconds (67.024 MB/sec).
+name                                                                                                                             state_desc                                                  
+-------------------------------------------------------------------------------------------------------------------------------- ------------------------------------------------------------
+olist                                                                                                                            ONLINE                                                      
+
+(1 rows affected)
+tempo da restauracao (s): 4.55
+--- depois da restauracao ---
+linhas      bytes_msg            soma_nota           
+----------- -------------------- --------------------
+      99224              2865515               405471
+chaves_estrangeiras
+-------------------
+                  6
+contagens das nove tabelas identicas antes e depois: True
+tabela                       linhas     
+---------------------------- -----------
+customers                          99441
+sellers                             3095
+geolocation                      1000163
+product_category_translation          71
+products                           32951
+orders                             99441
+order_items                       112650
+order_payments                    103886
+order_reviews                      99224
+
+(9 rows affected)
+
+--- o analista ainda le o banco restaurado? ---
+linhas_vistas_pelo_analista
+---------------------------
+                      99224
+--- fim ---
