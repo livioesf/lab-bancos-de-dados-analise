@@ -1,0 +1,16 @@
+Missao 04 (Oracle 26ai Free): falha do Data Pump em modo SCHEMA (registrada para o relatorio)
+
+Exportacao em modo SCHEMA terminou como STOPPED e gerou um arquivo de 45.056 bytes. Ultimas linhas do log da exportacao:
+Processing object type SCHEMA_EXPORT/TABLESPACE_QUOTA
+Processing object type SCHEMA_EXPORT/PRE_SCHEMA/PROCACT_SCHEMA/LOGREP
+ORA-39014: One or more workers have prematurely exited.
+ORA-39029: worker 1 with process name "DW00" prematurely terminated
+ORA-31671: Worker process DW00 had an unhandled exception.
+Job "SYS"."SYS_EXPORT_SCHEMA_01" stopped due to fatal error at Thu Dec 3 15:52:42 2026 elapsed 0 00:00:29
+
+Log de alertas do banco (linhas relevantes):
+ORA-00600: internal error code, arguments: [unable to load XDB library]
+ORA-06512: at "SYS.DBMS_METADATA", line 2962
+FREEPDB1(3):DW00 terminating with fatal err=600, job SYS.SYS_EXPORT_SCHEMA_01
+
+Exportacao em modo TABLE (mesmo schema): job SYS_EXPORT_TABLE_01 concluido em 30 s, arquivo de 98.455.552 bytes.

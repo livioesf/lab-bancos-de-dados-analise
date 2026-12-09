@@ -1,0 +1,181 @@
+--- limpeza de jobs antigos do Data Pump ---
+
+PL/SQL procedure successfully completed.
+
+
+JOBS_DO_DATA_PUMP_RESTANTES
+---------------------------
+			  0
+
+--- 01 acesso: papel olist_leitura e usuario analista ---
+usuario analista criado com o papel olist_leitura
+
+PL/SQL procedure successfully completed.
+
+
+GRANTEE  PRIVILEGE
+-------- ----------------------------------------
+ANALISTA CREATE SESSION
+
+
+GRANTEE
+--------------------------------------------------------------------------------------------------------------------------------
+GRANTED_ROLE
+--------------------------------------------------------------------------------------------------------------------------------
+ANALISTA
+OLIST_LEITURA
+
+
+
+TABELAS_COM_SELECT_NO_PAPEL
+---------------------------
+			  9
+
+--- 02 testes executados como analista ---
+=== T1. leitura (esperado: funciona) ===
+
+   PEDIDOS
+----------
+     99441
+
+=== T2. INSERT (esperado: ORA-01031) ===
+INSERT INTO olist.sellers (seller_id, seller_zip_code_prefix, seller_city, seller_state) VALUES ('teste', '00000', 'teste', 'SP')
+                  *
+ERROR at line 1:
+ORA-41900: missing INSERT privilege on "OLIST"."SELLERS"
+Help: https://docs.oracle.com/error-help/db/ora-41900/
+
+
+=== T3. UPDATE (esperado: ORA-01031) ===
+UPDATE olist.orders SET order_status = 'canceled' WHERE order_id = 'x'
+             *
+ERROR at line 1:
+ORA-41900: missing UPDATE privilege on "OLIST"."ORDERS"
+Help: https://docs.oracle.com/error-help/db/ora-41900/
+
+
+=== T4. DELETE (esperado: ORA-01031) ===
+DELETE FROM olist.order_payments WHERE order_id = 'x'
+                  *
+ERROR at line 1:
+ORA-41900: missing DELETE privilege on "OLIST"."ORDER_PAYMENTS"
+Help: https://docs.oracle.com/error-help/db/ora-41900/
+
+
+=== T5. DROP TABLE (esperado: ORA-01031) ===
+DROP TABLE olist.orders
+                 *
+ERROR at line 1:
+ORA-01031: insufficient privileges
+Help: https://docs.oracle.com/error-help/db/ora-01031/
+
+
+=== T6. CREATE TABLE (esperado: ORA-01031) ===
+CREATE TABLE teste_analista (id NUMBER)
+*
+ERROR at line 1:
+ORA-01031: insufficient privileges
+Help: https://docs.oracle.com/error-help/db/ora-01031/
+
+
+=== contagem de pedidos depois dos testes (esperado: 99441) ===
+
+   PEDIDOS
+----------
+     99441
+
+--- baseline antes do backup ---
+
+    LINHAS  BYTES_MSG  SOMA_NOTA
+---------- ---------- ----------
+     99224    2865515	  405471
+
+
+CHAVES_ESTRANGEIRAS
+-------------------
+		  6
+
+--- backup frio do volume Docker ---
+parada limpa do container: True
+tempo da parada e da compactacao (s): 143.6
+arquivo: backups\oracle_volume_20261209_075655.tgz (1039729421 bytes)
+itens dentro do arquivo: 51
+backup valido (parada limpa, tar sem erro, mais de 100 MB e mais de 10 itens): True
+--- religa o Oracle ---
+powershell.exe :  Container lab-oracle Starting 
+No linha:135 caractere:12
++   $outOr = powershell.exe -NoProfile -ExecutionPolicy Bypass -File ($ ...
++            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container lab-oracle Starting :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container lab-oracle Started 
+o banco voltou identico depois de parar e religar: True
+--- incidente: DROP USER olist CASCADE ---
+
+User dropped.
+
+
+OLIST_EXISTE
+------------
+	   0
+
+--- restauracao: devolve o volume a partir do backup guardado no computador ---
+ Container lab-oracle Starting 
+ Container lab-oracle Started 
+restauracao do volume sem erro: True
+tempo da restauracao e da reinicializacao (s): 55.33
+--- depois da restauracao ---
+
+    LINHAS  BYTES_MSG  SOMA_NOTA
+---------- ---------- ----------
+     99224    2865515	  405471
+
+
+CHAVES_ESTRANGEIRAS
+-------------------
+		  6
+
+contagens, acentos e totais de order_reviews identicos antes e depois: True
+
+TABELA				 LINHAS
+---------------------------- ----------
+customers			  99441
+sellers 			   3095
+geolocation			1000163
+product_category_translation	     71
+products			  32951
+orders				  99441
+order_items			 112650
+order_payments			 103886
+order_reviews			  99224
+
+9 rows selected.
+
+
+TESTE			LINHAS
+------------------- ----------
+geo_a_til		 38796
+geo_e_agudo		  7430
+cli_a_til		     0
+ven_a_til		     0
+rev_a_til		 10527
+rev_total		 99224
+rev_titulo_nao_nulo	 11568
+rev_msg_nao_nula	 40977
+
+8 rows selected.
+
+
+     TOTAL MSG_NAO_NULA TITULO_NAO_NULO  BYTES_MSG BYTES_TITULO  SOMA_NOTA
+---------- ------------ --------------- ---------- ------------ ----------
+     99224	  40977 	  11568    2865515	 141272     405471
+
+
+--- o analista ainda le o schema restaurado? ---
+
+LINHAS_VISTAS_PELO_ANALISTA
+---------------------------
+		      99224
+
+--- fim ---

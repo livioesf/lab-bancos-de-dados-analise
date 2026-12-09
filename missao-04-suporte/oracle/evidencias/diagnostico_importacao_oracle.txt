@@ -1,0 +1,148 @@
+=== VARIANTES DE IMPORTACAO ===
+=== jobs do Data Pump antes ===
+
+OWNER_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+JOB_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+OPERATION
+--------------------------------------------------------------------------------------------------------------------------------
+JOB_MODE
+--------------------------------------------------------------------------------------------------------------------------------
+STATE
+--------------------------------------------------------------------------------------------------------------------------------
+SYS
+SYS_EXPORT_SCHEMA_01
+EXPORT
+SCHEMA
+NOT RUNNING
+
+
+
+PL/SQL procedure successfully completed.
+
+=== variantes de importacao ===
+variante 1 (TABLE): FALHOU: ORA-39002: invalid operation
+ORA-39002: invalid operation
+ORA-31694: master table "SYS"."SYS_IMPORT_TABLE_01" failed to load/unload
+ORA-02354: error in exporting/importing data
+ORA-65047: Object SYS.ALL_XML_TABLES is invalid or was compiled with errors in
+the root.
+
+variante 2 (TABLE): FALHOU: ORA-39002: invalid operation
+ORA-39002: invalid operation
+ORA-31694: master table "SYS"."SYS_IMPORT_TABLE_02" failed to load/unload
+ORA-02354: error in exporting/importing data
+ORA-65047: Object SYS.ALL_XML_TABLES is invalid or was compiled with errors in
+the root.
+
+variante 3 (TABLE): FALHOU: ORA-39002: invalid operation
+ORA-39002: invalid operation
+ORA-31694: master table "SYS"."SYS_IMPORT_TABLE_03" failed to load/unload
+ORA-02354: error in exporting/importing data
+ORA-65047: Object SYS.ALL_XML_TABLES is invalid or was compiled with errors in
+the root.
+
+variante 4 (SCHEMA): FALHOU: ORA-39002: invalid operation
+ORA-39002: invalid operation
+ORA-31694: master table "SYS"."SYS_IMPORT_SCHEMA_04" failed to load/unload
+ORA-02354: error in exporting/importing data
+ORA-65047: Object SYS.ALL_XML_TABLES is invalid or was compiled with errors in
+the root.
+
+
+PL/SQL procedure successfully completed.
+
+=== tabelas criadas em cada schema de teste (esperado: 9) ===
+
+no rows selected
+
+=== jobs do Data Pump depois ===
+
+OWNER_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+JOB_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+OPERATION
+--------------------------------------------------------------------------------------------------------------------------------
+JOB_MODE
+--------------------------------------------------------------------------------------------------------------------------------
+STATE
+--------------------------------------------------------------------------------------------------------------------------------
+SYS
+SYS_IMPORT_TABLE_01
+IMPORT
+TABLE
+UNDEFINED
+
+SYS
+SYS_IMPORT_TABLE_02
+IMPORT
+TABLE
+UNDEFINED
+
+SYS
+SYS_IMPORT_TABLE_03
+IMPORT
+TABLE
+UNDEFINED
+
+SYS
+SYS_IMPORT_SCHEMA_04
+IMPORT
+SCHEMA
+UNDEFINED
+
+
+
+PL/SQL procedure successfully completed.
+
+=== schema olist intacto? (esperado: 99441) ===
+
+PEDIDOS_NO_OLIST
+----------------
+	   99441
+
+=== DIAGNOSTICO DO BANCO ===
+--- alert: linhas ORA-39, ORA-31 e ORA-00600 mais recentes ---
+695:ORA-00600: internal error code, arguments: [unable to load XDB library], [], [], [], [], [], [], [], [], [], [], []
+701:ORA-00600: internal error code, arguments: [unable to load XDB library], [], [], [], [], [], [], [], [], [], [], []
+718:ORA-00600: internal error code, arguments: [unable to load XDB library], [], [], [], [], [], [], [], [], [], [], []
+--- rastro do processo mestre do Data Pump (dm00) ---
+/opt/oracle/diag/rdbms/free/FREE/trace/FREE_dm00_420.trc
+ Mutex (nil)(0, 0) idn 0 oper NONE(0)
+ FSO mutex(0) uid 262142 efd 0 whr 0 slp 0 fl 0
+KGX Atomic Operation Log 0x219721238
+ Mutex (nil)(0, 0) idn 0 oper NONE(0)
+ FSO mutex(0) uid 262142 efd 0 whr 0 slp 0 fl 0
+KGX Atomic Operation Log 0x2197212a0
+ Mutex (nil)(0, 0) idn 0 oper NONE(0)
+ FSO mutex(0) uid 262142 efd 0 whr 0 slp 0 fl 0
+KGX Atomic Operation Log 0x219721308
+ Mutex (nil)(0, 0) idn 0 oper NONE(0)
+ FSO mutex(0) uid 262142 efd 0 whr 0 slp 0 fl 0
+KGX Atomic Operation Log 0x219721370
+ Mutex (nil)(0, 0) idn 0 oper NONE(0)
+ FSO mutex(0) uid 262142 efd 0 whr 0 slp 0 fl 0
+
+*** 2026-12-08T15:59:07.874855+00:00 (FREEPDB1(3))
+ksvp2penabled_int: ep->flg = 0, rpr->slv_flg = 0
+ksvp2penabled_int: ep = 0x74f17db04750, rpr = 0x215623990
+
+*** 2026-12-08T15:59:16.703165+00:00 (FREEPDB1(3))
+
+Dump of memory from 0x00000002021F21B0 to 0x00000002021F2278
+2021F21B0 00000000 00000000 00000000 00000000  [................]
+        Repeat 2 times
+2021F21E0 00000001 00000000 00000001 00000000  [................]
+2021F21F0 021F7D90 00000002 00000000 00000000  [.}..............]
+2021F2200 021F2F60 00000002 00000000 00000000  [`/..............]
+2021F2210 00000000 00000000 00000000 00000000  [................]
+        Repeat 5 times
+2021F2270 00000000 00000000                    [........]        
+--- logs das variantes ---
+== variante 1 ==
+== variante 2 ==
+== variante 3 ==
+== variante 4 ==
+fim

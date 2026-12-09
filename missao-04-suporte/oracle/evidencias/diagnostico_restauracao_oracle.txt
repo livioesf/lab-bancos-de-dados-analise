@@ -1,0 +1,106 @@
+=== RECONSTRUCAO DO SCHEMA (ultimas linhas) ===
+
+
+Table altered.
+
+--- 04 verificacoes ---
+
+TABELA				 LINHAS
+---------------------------- ----------
+customers			  99441
+sellers 			   3095
+geolocation			1000163
+product_category_translation	     71
+products			  32951
+orders				  99441
+order_items			 112650
+order_payments			 103886
+order_reviews			  99224
+
+9 rows selected.
+
+
+TESTE			LINHAS
+------------------- ----------
+geo_a_til		 38796
+geo_e_agudo		  7430
+cli_a_til		     0
+ven_a_til		     0
+rev_a_til		 10527
+rev_total		 99224
+rev_titulo_nao_nulo	 11568
+rev_msg_nao_nula	 40977
+
+8 rows selected.
+
+
+     TOTAL MSG_NAO_NULA TITULO_NAO_NULO  BYTES_MSG BYTES_TITULO  SOMA_NOTA
+---------- ------------ --------------- ---------- ------------ ----------
+     99224	  40977 	  11568    2865515	 141272     405471
+
+--- fim ---
+=== BACKUP (Data Pump, modo TABLE) ===
+
+Directory created.
+
+estado do job de exportacao: COMPLETED
+
+PL/SQL procedure successfully completed.
+
+--- log da exportacao ---
+. . exported "OLIST"."ORDER_REVIEWS"                      11.5 MB   99224 rows
+. . exported "OLIST"."ORDERS"                             11.4 MB   99441 rows
+. . exported "OLIST"."CUSTOMERS"                           8.6 MB   99441 rows
+. . exported "OLIST"."ORDER_PAYMENTS"                      5.8 MB  103886 rows
+. . exported "OLIST"."PRODUCTS"                            2.4 MB   32951 rows
+. . exported "OLIST"."SELLERS"                           179.2 KB    3095 rows
+. . exported "OLIST"."PRODUCT_CATEGORY_TRANSLATION"        8.3 KB      71 rows
+Master table "SYS"."SYS_EXPORT_TABLE_01" successfully loaded/unloaded
+******************************************************************************
+Dump file set for SYS.SYS_EXPORT_TABLE_01 is:
+  /tmp/olist_m4.dmp
+Job "SYS"."SYS_EXPORT_TABLE_01" successfully completed at Mon Dec 7 16:45:29 2026 elapsed 0 00:00:32
+
+arquivo no computador: backups\olist_oracle_20261207_134533.dmp (98455552 bytes)
+backup valido (job concluido, sem ORA- no log e arquivo com mais de 10 MB): True
+=== TESTE DE RESTAURACAO EM OUTRO SCHEMA ===
+
+PL/SQL procedure successfully completed.
+
+DECLARE
+*
+ERROR at line 1:
+ORA-39002: invalid operation
+ORA-06512: at "SYS.DBMS_DATAPUMP", line 7461
+ORA-06512: at "SYS.DBMS_SYS_ERROR", line 79
+ORA-06512: at "SYS.DBMS_DATAPUMP", line 5038
+ORA-06512: at "SYS.DBMS_DATAPUMP", line 7455
+ORA-06512: at line 10
+Help: https://docs.oracle.com/error-help/db/ora-39002/
+
+
+
+TABELAS_NO_OLIST_TESTE
+----------------------
+		     0
+
+
+CHAVES_ESTRANGEIRAS_NO_OLIST_TESTE
+----------------------------------
+				 0
+
+SELECT 'customers' AS tabela, (SELECT COUNT(*) FROM olist.customers) AS original, (SELECT COUNT(*) FROM olist_teste.customers) AS restaurado FROM dual
+                                                                                                                    *
+ERROR at line 1:
+ORA-00942: table or view "OLIST_TESTE"."CUSTOMERS" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+
+
+User dropped.
+
+--- log completo da importacao de teste ---
+--- arquivos de backup no container ---
+-rw-r----- 1 oracle oinstall 98455552 Dec  7 16:45 /tmp/olist_m4.dmp
+-rw-r--r-- 1 oracle oinstall     1446 Dec  7 16:45 /tmp/olist_m4_exp.log
+-rw-r--r-- 1 oracle oinstall        0 Dec  7 16:45 /tmp/olist_m4_teste_imp.log
