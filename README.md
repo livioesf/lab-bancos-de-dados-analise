@@ -115,6 +115,8 @@ Para reproduzir a Missão 02, execute na ordem os cinco scripts de `missao-02-po
 
 Para reproduzir a Missão 03, siga a seção "Como reproduzir" do relatório da missão (`missao-03-dialetos/relatorio-03-dialetos.md`): o MySQL usa os scripts numerados de `missao-03-dialetos/mysql/`, e o SQL Server e o Oracle têm um script que executa o fluxo completo (`executar_sqlserver.ps1` e `executar_oracle.ps1`). No `.env`, troque as senhas dos bancos novos; o SQL Server exige senha forte.
 
+Para reproduzir a Missão 04, com os bancos da Missão 03 carregados, execute o script `executar_<banco>.ps1` de cada pasta de `missao-04-suporte/` (`postgresql`, `mysql`, `sqlserver` e `oracle`), como descrito no relatório da missão (`missao-04-suporte/relatorio-04-suporte.md`). O backup do Oracle é um backup frio do volume e precisa de cerca de 1 GB livre em `backups/`.
+
 ## Tecnologias
 
 - SQL
@@ -131,7 +133,7 @@ Os bancos de dados são adicionados conforme cada missão é concluída, e as fe
 | 01 | PostgreSQL: modelagem, carga dos dados, backup e restore com desastre simulado ([runbook](missao-01-postgresql/runbook-01-backup-restore.md)) | Concluída |
 | 02 | PostgreSQL: consultas analíticas, views, plano de execução e índice ([relatório](missao-02-postgresql/relatorio-02-analise-e-desempenho.md)) | Concluída |
 | 03 | MySQL, SQL Server e Oracle: mesma carga e mesmas consultas, com a tabela de diferenças entre dialetos ([relatório](missao-03-dialetos/relatorio-03-dialetos.md)) | Concluída |
-| 04 | Runbooks de suporte em cada banco: acesso, permissões e backup básico | Planejada |
+| 04 | Runbooks de suporte em cada banco: acesso, permissões e backup básico ([relatório](missao-04-suporte/relatorio-04-suporte.md)) | Concluída |
 | 05 | Dashboard conectado ao banco | Planejada |
 
 ## Formato dos runbooks
