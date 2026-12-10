@@ -52,7 +52,7 @@ Os tempos foram medidos com `Measure-Command` em ambiente de laboratório local 
 
 ## Prevenção
 
-- Automatizar o backup em horários fixos (Missão 04).
+- Automatizar o backup em horários fixos (não implementado neste projeto).
 - Guardar cópias fora da máquina do banco: o backup só vale se sobreviver à perda do servidor.
 - Testar a restauração periodicamente, porque um backup que nunca foi restaurado não é garantia.
 - Restringir quem pode executar `DROP DATABASE` (permissões, Missão 04).
