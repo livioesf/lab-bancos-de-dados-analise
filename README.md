@@ -10,7 +10,7 @@ Praticar SQL e rotinas de suporte em quatro bancos relacionais, usando a mesma b
 
 A base usada é o *Brazilian E-Commerce Public Dataset by Olist*, publicada no Kaggle: https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce. Ela reúne cerca de 100 mil pedidos de 2016 a 2018, em nove tabelas relacionadas: clientes, geolocalização, pedidos, itens do pedido, pagamentos, avaliações, produtos, vendedores e tradução de categorias.
 
-Os arquivos não estão neste repositório. Para reproduzir o laboratório, baixe o zip na página acima e extraia os CSVs na pasta `dados/`, na raiz do projeto. Créditos à Olist pela disponibilização dos dados; a licença de uso é a informada na página do Kaggle.
+Os arquivos não estão neste repositório. Para reproduzir o laboratório, baixe o zip na página acima e extraia os CSVs na pasta `dados/`, na raiz do projeto. Créditos à Olist pela disponibilização dos dados. Licença do dataset: CC BY-NC-SA 4.0 (atribuição, uso não comercial e compartilhamento pela mesma licença), conforme a página do Kaggle; os arquivos não são redistribuídos neste repositório.
 
 ## Modelo de dados
 
