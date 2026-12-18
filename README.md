@@ -1,10 +1,23 @@
 # Laboratório de Bancos de Dados para Análise de Dados
 
-PostgreSQL, MySQL, SQL Server e Oracle: carga de dados, consultas analíticas, desempenho e runbooks de suporte.
+PostgreSQL, MySQL, SQL Server e Oracle: carga de dados, consultas analíticas, desempenho, runbooks de suporte e um dashboard de vendas.
+
+![Dashboard de vendas no Metabase](missao-05-dashboard/img/01-visao-geral.png)
 
 ## Objetivo
 
 Praticar SQL e rotinas de suporte em quatro bancos relacionais, usando a mesma base de dados em todos. Cada exercício de suporte é tratado como um incidente: o que aconteceu, como foi diagnosticado, como foi recuperado e quanto tempo levou.
+
+## Resultados
+
+| Tema | Resultado |
+|------|-----------|
+| Carga | A mesma base (9 tabelas, cerca de 1,5 milhão de linhas) carregada nos quatro bancos, com as contagens idênticas; as 40.977 mensagens de avaliação, com acentos, conferidas por MD5 no SQL Server e no Oracle, sem nenhuma diferença |
+| Análise | Receita de R$ 15.422.461,77 em 96.477 pedidos entregues, ticket médio de R$ 159,86 e 8,11% das entregas atrasadas |
+| Desempenho | Um índice em `geolocation` reduziu uma consulta de 31,428 ms para 0,104 ms (cerca de 300 vezes) |
+| Suporte | Usuário somente leitura, backup, incidente e restauração nos quatro bancos, com os dados idênticos depois de restaurar |
+| Achados | O `pg_restore -t` não recria a chave estrangeira da tabela restaurada; o Data Pump do Oracle (imagem leve) exporta mas não importa, e o backup foi trocado por um backup frio do volume |
+| Dashboard | 9 cartões no Metabase, criados por script, com os números conferidos nos quatro bancos |
 
 ## Base de dados
 
@@ -65,9 +78,24 @@ erDiagram
     }
 ```
 
+## Estrutura do repositório
+
+```text
+dados/                  CSVs da Olist (não versionada)
+backups/                backups gerados pelos scripts (não versionada)
+docs/                   teste de reprodução em um clone novo
+missao-01-postgresql/   modelagem, carga, backup e restore (runbook)
+missao-02-postgresql/   consultas analíticas, views, plano de execução e índice
+missao-03-dialetos/     MySQL, SQL Server e Oracle: carga, consultas e diferenças entre dialetos
+missao-04-suporte/      acesso, permissões, backup, incidente e restauração nos quatro bancos
+missao-05-dashboard/    Metabase: consultas, scripts e relatório
+docker-compose.yml      bancos e Metabase, por perfis
+.env.example            modelo do arquivo .env (as senhas reais ficam no .env, fora do Git)
+```
+
 ## Como reproduzir
 
-Comandos executados no Windows com Docker Desktop (WSL 2) e PowerShell. Pré-requisitos: Docker Desktop e Git.
+Testado em um clone novo do repositório, no Windows com Docker Desktop (WSL 2) e PowerShell 5.1: Missão 01 (passos 1 a 6 abaixo), Missão 02, a parte PostgreSQL da Missão 04 e a Missão 05; o resultado está em `docs/teste-de-reproducao.md`. As Missões 03 e 04 nos demais bancos foram executadas pelos scripts do repositório, com as saídas em `evidencias/`. Pré-requisitos: Docker Desktop e Git.
 
 1. Clone o repositório e entre na pasta:
 
@@ -78,7 +106,7 @@ cd lab-bancos-de-dados-analise
 
 2. Baixe a base (link na seção "Base de dados"), crie a pasta `dados` na raiz do projeto e extraia os CSVs nela.
 
-3. Crie o arquivo `.env` a partir do exemplo e troque a senha em `POSTGRES_PASSWORD`:
+3. Crie o arquivo `.env` a partir do exemplo e troque todas as senhas `troque_esta_senha` por senhas próprias (o SQL Server exige senha forte):
 
 ```powershell
 Copy-Item .env.example .env
@@ -117,19 +145,17 @@ Para reproduzir a Missão 03, siga a seção "Como reproduzir" do relatório da 
 
 Para reproduzir a Missão 04, com os bancos da Missão 03 carregados, execute o script `executar_<banco>.ps1` de cada pasta de `missao-04-suporte/` (`postgresql`, `mysql`, `sqlserver` e `oracle`), como descrito no relatório da missão (`missao-04-suporte/relatorio-04-suporte.md`). O backup do Oracle é um backup frio do volume e precisa de cerca de 1 GB livre em `backups/`.
 
-Para reproduzir a Missão 05, com o PostgreSQL carregado e o papel `analista` criado (Missão 04), execute `missao-05-dashboard/01_subir_metabase.ps1` e depois `missao-05-dashboard/02_criar_dashboard.ps1`. O dashboard abre em http://localhost:3000, e as consultas de cada gráfico estão em `missao-05-dashboard/consultas/`.
-
-![Dashboard de vendas no Metabase](missao-05-dashboard/img/01-visao-geral.png)
+Para reproduzir a Missão 05, com o PostgreSQL carregado e o papel `analista` criado (Missão 04), defina no `.env` as senhas `ANALISTA_PASSWORD` e `METABASE_ADMIN_PASSWORD` e execute `missao-05-dashboard/01_subir_metabase.ps1` e depois `missao-05-dashboard/02_criar_dashboard.ps1`. O dashboard abre em http://localhost:3000, e as consultas de cada gráfico estão em `missao-05-dashboard/consultas/`.
 
 ## Tecnologias
 
-- SQL
+- SQL e PowerShell
 - PostgreSQL 16, MySQL 8.4, SQL Server 2022 e Oracle AI Database 26ai Free
+- Metabase 0.65.8 (dashboard da Missão 05)
 - Docker e Docker Compose
 - Git e GitHub
 
-Os bancos de dados são adicionados conforme cada missão é concluída, e as ferramentas usadas aparecem no runbook correspondente.
-- Metabase 0.65.8 (dashboard da Missão 05)
+Cada banco e cada ferramenta aparecem no relatório da missão em que foram usados.
 
 ## Missões
 
@@ -144,6 +170,10 @@ Os bancos de dados são adicionados conforme cada missão é concluída, e as fe
 ## Formato dos runbooks
 
 Todos seguem o mesmo padrão: incidente, impacto, diagnóstico, procedimento de recuperação, tempo gasto, prevenção e lições aprendidas.
+
+## Limitações
+
+É um laboratório local, em Docker, com uma execução por medição: os tempos não representam um ambiente de produção. As limitações de cada missão estão no relatório correspondente.
 
 ## Autor
 
