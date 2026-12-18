@@ -53,7 +53,7 @@ Depois de `DROP TABLE order_reviews`, o `pg_restore -t order_reviews` devolveu o
 
 ## Limitações
 
-- O papel `analista` do PostgreSQL não tem senha: o teste usa o socket local do container. Em ambiente real, definir senha e ajustar o `pg_hba.conf`.
+- Na Missão 04, o papel `analista` do PostgreSQL não tem senha e o teste usa o socket local do container; a Missão 05 define uma senha para ele (guardada no `.env`) para o Metabase conectar pela rede. Em ambiente real, restringir também o `pg_hba.conf`.
 - Os backups do PostgreSQL, do MySQL e do SQL Server são lógicos ou de um banco só, e o do Oracle é físico e de instância. Os tempos foram medidos em laboratório local, em uma execução, e não representam produção.
 - Backup agendado não foi implementado: todos os backups foram manuais, por script.
 - O backup do Oracle tem 1,04 GB e exige parar o banco.

@@ -1,0 +1,40 @@
+﻿Metabase pronto: True
+login: True
+--- banco de dados ---
+banco olist: id=2
+sincronizacao do banco: complete
+--- limpando versoes anteriores ---
+--- cartoes ---
+criando cartao: Receita total (pedidos entregues)
+  ok em 2.3 s (id=72)
+criando cartao: Pedidos entregues
+  ok em 0.2 s (id=73)
+criando cartao: Ticket médio por pedido
+  ok em 0.2 s (id=74)
+criando cartao: Entregas atrasadas (%)
+  ok em 0.2 s (id=75)
+criando cartao: Receita por mês
+  ok em 0.2 s (id=76)
+criando cartao: Pedidos entregues por mês
+  ok em 0.1 s (id=77)
+criando cartao: Receita por estado (10 maiores)
+  ok em 0.2 s (id=78)
+criando cartao: Categorias com maior receita (10 maiores)
+  ok em 0.2 s (id=79)
+criando cartao: Pedidos por status
+  ok em 0.1 s (id=80)
+--- dashboard ---
+cartoes criados: 9 de 9
+montagem do dashboard: HTTP 200 em 1 s
+ENDERECO DO DASHBOARD: http://localhost:3000/dashboard/2
+--- validacao dos numeros ---
+Receita total (pedidos entregues): 15422461.77 (esperado 15422461.77): OK
+Pedidos entregues: 96477 (esperado 96477): OK
+Ticket médio por pedido: 159.86 (esperado 159.86): OK
+Entregas atrasadas (%): 8.11 (esperado 8.11): OK
+Receita por mês: 22 linhas
+Pedidos entregues por mês: 22 linhas
+Receita por estado (10 maiores): 10 linhas (esperado 10): OK
+Categorias com maior receita (10 maiores): 10 linhas (esperado 10): OK
+Pedidos por status: 8 linhas (esperado 8): OK
+--- fim ---

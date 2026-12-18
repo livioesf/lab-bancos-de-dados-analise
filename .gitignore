@@ -1,3 +1,4 @@
 dados/
 .env
 backups/
+tmp_api.json

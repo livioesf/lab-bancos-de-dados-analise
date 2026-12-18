@@ -117,6 +117,10 @@ Para reproduzir a Missão 03, siga a seção "Como reproduzir" do relatório da 
 
 Para reproduzir a Missão 04, com os bancos da Missão 03 carregados, execute o script `executar_<banco>.ps1` de cada pasta de `missao-04-suporte/` (`postgresql`, `mysql`, `sqlserver` e `oracle`), como descrito no relatório da missão (`missao-04-suporte/relatorio-04-suporte.md`). O backup do Oracle é um backup frio do volume e precisa de cerca de 1 GB livre em `backups/`.
 
+Para reproduzir a Missão 05, com o PostgreSQL carregado e o papel `analista` criado (Missão 04), execute `missao-05-dashboard/01_subir_metabase.ps1` e depois `missao-05-dashboard/02_criar_dashboard.ps1`. O dashboard abre em http://localhost:3000, e as consultas de cada gráfico estão em `missao-05-dashboard/consultas/`.
+
+![Dashboard de vendas no Metabase](missao-05-dashboard/img/01-visao-geral.png)
+
 ## Tecnologias
 
 - SQL
@@ -125,6 +129,7 @@ Para reproduzir a Missão 04, com os bancos da Missão 03 carregados, execute o 
 - Git e GitHub
 
 Os bancos de dados são adicionados conforme cada missão é concluída, e as ferramentas usadas aparecem no runbook correspondente.
+- Metabase 0.65.8 (dashboard da Missão 05)
 
 ## Missões
 
@@ -134,7 +139,7 @@ Os bancos de dados são adicionados conforme cada missão é concluída, e as fe
 | 02 | PostgreSQL: consultas analíticas, views, plano de execução e índice ([relatório](missao-02-postgresql/relatorio-02-analise-e-desempenho.md)) | Concluída |
 | 03 | MySQL, SQL Server e Oracle: mesma carga e mesmas consultas, com a tabela de diferenças entre dialetos ([relatório](missao-03-dialetos/relatorio-03-dialetos.md)) | Concluída |
 | 04 | Runbooks de suporte em cada banco: acesso, permissões e backup básico ([relatório](missao-04-suporte/relatorio-04-suporte.md)) | Concluída |
-| 05 | Dashboard conectado ao banco | Planejada |
+| 05 | Dashboard de vendas no Metabase, alimentado pelas views da Missão 02 ([relatório](missao-05-dashboard/relatorio-05-dashboard.md)) | Concluída |
 
 ## Formato dos runbooks
 

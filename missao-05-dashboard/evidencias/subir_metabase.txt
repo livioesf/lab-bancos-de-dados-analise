@@ -1,0 +1,33 @@
+--- senhas no .env (os valores nao sao mostrados) ---
+ANALISTA_PASSWORD: ja existia
+METABASE_ADMIN_PASSWORD: ja existia
+--- PostgreSQL: senha do usuario analista ---
+powershell.exe :  Container lab-postgres Starting 
+No linha:97 caractere:10
++   $out = powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\mi ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container lab-postgres Starting :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container lab-postgres Started 
+ALTER ROLE
+--- docker-compose.yml: servico do Metabase ---
+servico metabase ja existia
+--- sobe o Metabase (a primeira vez baixa a imagem e leva alguns minutos) ---
+ Image metabase/metabase:v0.65.8 Pulling 
+ Image metabase/metabase:v0.65.8 Pulled 
+ Container lab-postgres Running 
+ Volume lab-bancos-de-dados-analise_metabasedata Creating 
+ Volume lab-bancos-de-dados-analise_metabasedata Creating 
+ Volume lab-bancos-de-dados-analise_metabasedata Created 
+ Volume lab-bancos-de-dados-analise_metabasedata Created 
+ Container lab-metabase Creating 
+ Container lab-metabase Created 
+ Container lab-metabase Starting 
+ Container lab-metabase Started 
+Metabase pronto: True
+versao do Metabase: v0.65.8
+configuracao inicial: feita
+--- bancos conectados ao Metabase ---
+id=1; nome=Sample Database; motor=sqlite
+--- fim ---

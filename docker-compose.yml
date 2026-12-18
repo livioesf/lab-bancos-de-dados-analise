@@ -52,8 +52,24 @@ services:
       - oracledata:/opt/oracle/oradata
       - ./dados:/dados:ro
 
+  metabase:
+    image: metabase/metabase:v0.65.8
+    container_name: lab-metabase
+    profiles: ["metabase"]
+    depends_on:
+      - postgres
+    environment:
+      MB_DB_FILE: /metabase-data/metabase.db
+      JAVA_TIMEZONE: America/Recife
+      JAVA_OPTS: -Xmx1g
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - metabasedata:/metabase-data
+
 volumes:
   pgdata:
   mysqldata:
   sqlserverdata:
   oracledata:
+  metabasedata:
