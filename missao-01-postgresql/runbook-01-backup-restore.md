@@ -37,7 +37,7 @@ Indisponibilidade total do banco: nenhuma consulta funciona. Evidência: `FATAL:
    `docker exec lab-postgres psql -U lab_admin -d postgres -c "CREATE DATABASE olist;"`
 3. Restaurar, parando no primeiro erro:
    `docker exec lab-postgres pg_restore -U lab_admin -d olist --exit-on-error /tmp/olist_restore.dump`
-4. Provar a integridade: gerar de novo a contagem (`evidencias/contagem_depois.txt`) e compará-la com a anterior usando `Compare-Object`. Sem diferenças, a recuperação está íntegra.
+4. Conferir a recuperação: gerar de novo a contagem (`evidencias/contagem_depois.txt`) e compará-la com a anterior usando `Compare-Object`. Sem diferenças, as contagens das nove tabelas são idênticas (a comparação cobre a quantidade de linhas, e não o conteúdo de cada linha).
 
 ## Resultado
 
@@ -61,9 +61,11 @@ Os tempos foram medidos com `Measure-Command` em ambiente de laboratório local 
 
 - O backup lógico (`pg_dump`) guarda apenas o banco `olist`. Usuários e permissões do servidor ficam fora dele e precisam de um backup à parte.
 - Alterações feitas depois do backup seriam perdidas. Recuperar até um ponto exato no tempo exige backup físico e arquivamento de logs (não implementado neste projeto).
+- O horário do incidente não foi registrado nesta execução.
+- Só o backup (4,18 s) e a restauração (2,99 s) tiveram o tempo medido; a carga dos CSV, o `docker compose up -d` inicial e a verificação do backup não foram cronometrados.
 
 ## Lições aprendidas
 
 - Com o Docker Desktop fechado, os comandos falham com "failed to connect to the docker API". Causa: o motor do Docker não estava em execução. Solução: abrir o Docker Desktop e esperar o motor ficar ativo.
-- Após reiniciar o computador, o container ficou parado (`docker ps` vazio). Solução: `docker compose up -d`. Os dados foram preservados no volume `pgdata`.
+- Após reiniciar o computador, o container ficou parado (`docker ps` vazio). Solução: `docker compose up -d`. O volume `pgdata` mantém os dados do banco entre reinícios (neste momento o banco ainda estava vazio; a persistência foi confirmada depois, quando as consultas da Missão 02 rodaram após outro reinício).
 - Um `.gitignore` criado com o conteúdo errado não protegia a pasta de dados. Foi detectado com `git status` antes do commit, e por isso a conferência com `git status` virou etapa fixa antes de cada envio.
