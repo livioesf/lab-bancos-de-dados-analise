@@ -69,3 +69,21 @@ Os tempos foram medidos com `Measure-Command` em ambiente de laboratório local 
 - Com o Docker Desktop fechado, os comandos falham com "failed to connect to the docker API". Causa: o motor do Docker não estava em execução. Solução: abrir o Docker Desktop e esperar o motor ficar ativo.
 - Após reiniciar o computador, o container ficou parado (`docker ps` vazio). Solução: `docker compose up -d`. O volume `pgdata` mantém os dados do banco entre reinícios (neste momento o banco ainda estava vazio; a persistência foi confirmada depois, quando as consultas da Missão 02 rodaram após outro reinício).
 - Um `.gitignore` criado com o conteúdo errado não protegia a pasta de dados. Foi detectado com `git status` antes do commit, e por isso a conferência com `git status` virou etapa fixa antes de cada envio.
+## Repetição do procedimento (19/12/2026)
+
+O backup e a restauração foram repetidos com um script que registra os horários e os tempos (cronômetro do PowerShell), seguindo o mesmo procedimento e usando um arquivo de treino (`backups/olist_treino.dump`).
+
+| Medida | Resultado |
+|--------|-----------|
+| Backup (`pg_dump -Fc`) | 4,08 s; 43.858.544 bytes |
+| Início do desastre (`DROP DATABASE`) | 19:17:11 |
+| Restauração (`pg_restore --exit-on-error`) | 3,53 s; código de saída 0 e nenhuma mensagem de erro |
+| Fim da restauração | 19:17:16 |
+| Banco fora do ar (do `DROP` ao fim do `pg_restore`) | 5,7 s |
+| Conferência | contagens das nove tabelas idênticas (0 diferenças no `Compare-Object`); o usuário `analista` lê 99.441 pedidos; a view `vw_receita_mensal` tem 22 linhas |
+
+Observações:
+
+- Os tempos foram medidos em laboratório local, em uma execução. Na execução original, o backup levou 4,18 s e a restauração, 2,99 s.
+- O sumário do backup desta repetição lista 53 entradas (na execução original eram 35). A diferença não foi investigada; a hipótese é que decorra dos objetos criados nas missões seguintes (views, índice e permissões).
+- A comparação cobre a quantidade de linhas de cada tabela, e não o conteúdo de cada linha.
